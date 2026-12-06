@@ -13,9 +13,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Build firmware
+      - name: Install dependencies
         run: |
           git config --global --add safe.directory '*'
+          uv pip install --python /opt/uv/tools/qmk/bin/python3 -r requirements.txt
+
+      - name: Build firmware
+        run: |
           qmk compile -kb leku/nut65 -km default
 
       - name: Upload firmware
@@ -26,3 +30,4 @@ jobs:
             *.bin
             *.hex
             *.uf2
+          if-no-files-found: error
