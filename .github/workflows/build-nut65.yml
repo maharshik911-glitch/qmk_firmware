@@ -16,7 +16,7 @@ jobs:
       - name: Install dependencies
         run: |
           git config --global --add safe.directory '*'
-          uv pip install --python /opt/uv/tools/qmk/bin/python3 -r requirements.txt
+          /opt/uv/tools/qmk/bin/python3 -m pip install -r requirements.txt
 
       - name: Build firmware
         run: |
