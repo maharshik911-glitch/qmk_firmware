@@ -1,0 +1,28 @@
+name: Build NUT65 Firmware
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build firmware
+        run: |
+          git config --global --add safe.directory '*'
+          qmk compile -kb leku/nut65 -km default
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: NUT65-Firmware
+          path: |
+            *.bin
+            *.hex
+            *.uf2
